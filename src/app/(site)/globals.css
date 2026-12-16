@@ -13,10 +13,10 @@
   }
   /* Only elements that actually hold a translated Burmese string switch font.
      Untouched English copy (most long-form text isn't in the dictionary yet)
-     stays in the site's Archivo/Plex Mono system instead of flipping the
+     stays in the site's Bricolage/Instrument Sans system instead of flipping the
      whole page to Noto Sans Myanmar. */
   html[data-locale="my"] [data-mm-text] {
-    font-family: "Noto Sans Myanmar", var(--font-archivo), sans-serif;
+    font-family: "Noto Sans Myanmar", var(--font-instrument), sans-serif;
     letter-spacing: 0;
     text-transform: none;
     line-height: 1.75;
@@ -58,18 +58,22 @@
   }
 
   .eyebrow {
-    @apply mono text-[0.76rem] uppercase tracking-[0.16em] text-red;
+    @apply mono text-[0.76rem] font-semibold uppercase tracking-[0.12em] text-red;
   }
 
   .data-chip {
-    @apply mono inline-flex border border-seam bg-coal px-3 py-2 text-[0.65rem] uppercase tracking-[0.1em] text-bone-dim;
+    @apply mono inline-flex border border-seam bg-coal px-3 py-2 text-[0.68rem] font-medium uppercase tracking-[0.08em] text-bone-dim;
   }
 
-  /* Display headline treatment — wide, engineered, industrial mega-type */
+  /* Display headline treatment. Bold Bricolage, with .display-solid for the
+     calmer half of a two-weight headline and <em>/<span class="text-red">
+     for the heavy emphasis. */
   .display {
-    @apply font-display font-semibold leading-[1.04] tracking-[-0.01em];
+    @apply font-display font-bold leading-[1.02] tracking-[-0.025em];
     text-wrap: balance;
   }
+  .display .text-red { font-weight: 800; }
+  .display-solid { font-weight: 600; }
 
   /* Shared editorial rhythm for homepage section introductions. */
   .section-title {

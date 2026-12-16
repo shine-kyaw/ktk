@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
-import { Archivo, IBM_Plex_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { SiteFrame } from "@/components/SiteFrame";
 import { getSiteUrl, SITE_NAME } from "@/lib/site";
 import { getCompany, getSiteVisibility } from "@/lib/cms";
 import "./globals.css";
 
-// Body / UI voice — a clean, neutral grotesque.
-const archivo = Archivo({
+// Display voice: Bricolage Grotesque. A characterful grotesque with real weight
+// range, used from solid (600) to bold (800) so headlines can pair a calm line
+// with a heavy one. The optical-size axis tightens it automatically at large
+// sizes.
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  weight: "variable",
+  axes: ["opsz"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-// Display voice (Archivo Expanded) is loaded via a Google Fonts <link> below —
-// the wide, engineered cut of the same Archivo superfamily as the body, so the
-// type system is one cohesive family. It is not in this Next version's bundled
-// next/font catalog, hence the link.
-
-// Spec / label voice — technical mono for eyebrows, units, fine print.
-const plexMono = IBM_Plex_Mono({
+// Body, UI and label voice: Instrument Sans. Clean and legible at small sizes,
+// so labels no longer need a monospace face to feel technical.
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-mono",
+  weight: "variable",
+  variable: "--font-instrument",
   display: "swap",
 });
 
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [visibility, company] = await Promise.all([getSiteVisibility(), getCompany()]);
   return (
-    <html lang="en" className={`${archivo.variable} ${plexMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${bricolage.variable} ${instrument.variable}`} suppressHydrationWarning>
       <head>
         {/* Marks the page as scripted before first paint, so scroll reveals
             (components/Reveal.tsx) only hide content when they can show it. */}

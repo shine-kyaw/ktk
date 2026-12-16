@@ -26,7 +26,7 @@ export function Hero() {
             Woven packaging · Myanmar · Since 2012
           </p>
           <h1
-            className="ktk-hero-rise display mt-5 text-[clamp(3rem,7.2vw,7.5rem)] leading-[0.86]"
+            className="ktk-hero-rise display display-solid mt-5 text-[clamp(3rem,7.2vw,7.5rem)] leading-[0.88]"
             style={{ animationDelay: "80ms" }}
           >
             Strength,

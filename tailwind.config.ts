@@ -35,9 +35,9 @@ export default {
         navy: "#1A1D4D", // deep blue — quiet fills
       },
       fontFamily: {
-        sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
-        display: ["var(--font-archivo)", "system-ui", "sans-serif"],
-        mono: ["var(--font-plex-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-instrument)", "system-ui", "sans-serif"],
+        display: ["var(--font-bricolage)", "var(--font-instrument)", "system-ui", "sans-serif"],
+        mono: ["var(--font-instrument)", "system-ui", "sans-serif"], // labels share the body face
       },
       letterSpacing: {
         mega: "-0.015em", // expanded display wants air, not crush
