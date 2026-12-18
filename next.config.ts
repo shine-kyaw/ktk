@@ -5,6 +5,19 @@ const nextConfig: NextConfig = {
   // CMS uploads are served from this same site at /api/media/file/…, and the
   // site's built-in photography lives in /public, so no remote image hosts are
   // needed.
+  // The old Vercel address now forwards everyone to the real site, so there is
+  // only one place to browse and one place to edit. Temporary (307) on purpose:
+  // easy to undo. Has no effect on ktk.com.mm.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "ktk-umber.vercel.app" }],
+        destination: "https://ktk.com.mm/:path*",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
