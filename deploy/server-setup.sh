@@ -94,7 +94,7 @@ env PATH="$PATH:/usr/bin" pm2 startup systemd -u deploy --hp /home/deploy
 install -d -o deploy -g deploy /var/lib/ktk-deploy
 install -o deploy -g deploy -m 640 /dev/null /var/log/ktk-deploy.log
 cat > /etc/cron.d/ktk-autodeploy <<'CRON'
-* * * * * deploy /var/www/ktk/deploy/autodeploy.sh
+* * * * * deploy bash /var/www/ktk/deploy/autodeploy.sh
 CRON
 chmod 644 /etc/cron.d/ktk-autodeploy
 

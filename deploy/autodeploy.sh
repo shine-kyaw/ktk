@@ -31,7 +31,7 @@ fi
 
 {
   echo "=== $(date -u +%FT%TZ) deploying $remote (was $deployed) ==="
-  if "$APP_DIR/deploy/deploy.sh"; then
+  if bash "$APP_DIR/deploy/deploy.sh"; then
     git rev-parse HEAD > "$STATE_DIR/deployed"
     rm -f "$STATE_DIR/failed"
     echo "=== $(date -u +%FT%TZ) deployed $(git rev-parse --short HEAD) ==="
