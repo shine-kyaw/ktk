@@ -1,0 +1,3 @@
+# Server scripts must keep Unix line endings or bash refuses to run them.
+deploy/*.sh text eol=lf
+deploy/*.cjs text eol=lf
